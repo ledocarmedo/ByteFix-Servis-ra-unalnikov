@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ByteFix – servis računalnikov in gaming opreme</title>
+  <meta name="description" content="ByteFix – servis računalnikov, prenosnikov in gaming opreme v Mariboru. Spletno naročilo servisa, sledenje popravilu in trgovina s komponentami.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ===== Glava ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="ByteFix – domov">
+        <span class="brand-badge"><img src="img/logo.svg" alt="Logotip ByteFix"></span>
+        <span class="brand-text"><strong>Byte<span>Fix</span></strong><small>servis &amp; trgovina</small></span>
+      </a>
+
+      <button class="icon-btn nav-toggle" aria-label="Odpri meni" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Glavna navigacija">
+        <form class="search" action="trgovina.html" method="get" role="search">
+          <button type="button" class="icon-btn search-toggle" aria-label="Iskanje">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <input type="search" name="q" placeholder="Išči komponente …" aria-label="Iskanje po trgovini">
+        </form>
+        <ul>
+          <li><a href="index.html" class="active" aria-current="page">Domov</a></li>
+          <li><a href="trgovina.html">Trgovina</a></li>
+          <li><a href="storitve.html">Storitve</a></li>
+          <li><a href="index.html#o-nas">O nas</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn cart-btn" aria-label="Odpri košarico" data-open-cart>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg>
+          <span class="cart-count" data-count="0">0</span>
+        </button>
+        <button class="login-btn" data-open-login>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <span>Prijava</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== Promocije in akcije ===== -->
+    <section class="promo" aria-label="Promocije in akcije">
+      <div class="container">
+        <div class="carousel" aria-roledescription="drsnik">
+          <article class="slide slide--gpu" aria-roledescription="prosojnica">
+            <img class="slide-art" src="img/gpu.svg" alt="">
+            <span class="slide-tag">Božična akcija · do 24. 12.</span>
+            <h2>−15 % na grafične kartice</h2>
+            <p>Izbrane kartice GeForce RTX 50 in Radeon RX 9000 po znižanih cenah. Brezplačna vgradnja ob nakupu.</p>
+            <div class="slide-actions">
+              <a href="trgovina.html?kat=gpu" class="btn btn-light">Poglej ponudbo</a>
+            </div>
+          </article>
+
+          <article class="slide slide--service" aria-roledescription="prosojnica">
+            <img class="slide-art" src="img/tool.svg" alt="">
+            <span class="slide-tag">Servis v 48 urah</span>
+            <h2>Naroči servis kar na spletu</h2>
+            <p>Opiši težavo, izberi prost termin za oddajo naprave in spremljaj popravilo s številko zahtevka.</p>
+            <div class="slide-actions">
+              <a href="storitve.html#narocilo" class="btn btn-light">Naroči servis</a>
+              <a href="storitve.html#cenik" class="btn btn-ghost">Cenik</a>
+            </div>
+          </article>
+
+          <article class="slide slide--build" aria-roledescription="prosojnica">
+            <img class="slide-art" src="img/build.svg" alt="">
+            <span class="slide-tag">Gaming PC po meri</span>
+            <h2>Sestavimo računalnik po tvoji meri</h2>
+            <p>Povej nam proračun in igre, ki jih igraš. Predlagamo komponente, računalnik sestavimo in preizkusimo.</p>
+            <div class="slide-actions">
+              <a href="storitve.html#narocilo" class="btn btn-light">Pošlji povpraševanje</a>
+            </div>
+          </article>
+
+          <article class="slide slide--diag" aria-roledescription="prosojnica">
+            <img class="slide-art" src="img/diagnostic.svg" alt="">
+            <span class="slide-tag">Diagnostika</span>
+            <h2>Diagnostika je ob popravilu brezplačna</h2>
+            <p>Če se odločiš za popravilo, ti 25 € za diagnostiko odštejemo od računa.</p>
+            <div class="slide-actions">
+              <a href="storitve.html" class="btn btn-light">Vse storitve</a>
+            </div>
+          </article>
+
+          <article class="slide slide--trade" aria-roledescription="prosojnica">
+            <img class="slide-art" src="img/recycle.svg" alt="">
+            <span class="slide-tag">Odkup opreme</span>
+            <h2>Staro za novo</h2>
+            <p>Prinesi staro grafično kartico ali procesor in vrednost odkupa uveljavi kot popust pri nadgradnji.</p>
+            <div class="slide-actions">
+              <a href="storitve.html#narocilo" class="btn btn-light">Oddaj ponudbo</a>
+            </div>
+          </article>
+
+          <button class="carousel-btn prev" aria-label="Prejšnja akcija">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <button class="carousel-btn next" aria-label="Naslednja akcija">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+        <div class="carousel-dots" aria-label="Izbira akcije"></div>
+
+        <div class="perks">
+          <div class="perk">
+            <span class="perk-icon"><img src="img/clock.svg" alt=""></span>
+            <div><strong>Servis v 48 urah</strong><span>za večino popravil</span></div>
+          </div>
+          <div class="perk">
+            <span class="perk-icon"><img src="img/shield.svg" alt=""></span>
+            <div><strong>12 mesecev garancije</strong><span>na vsa opravljena dela</span></div>
+          </div>
+          <div class="perk">
+            <span class="perk-icon"><img src="img/truck.svg" alt=""></span>
+            <div><strong>Brezplačna dostava</strong><span>za nakupe nad 100 €</span></div>
+          </div>
+          <div class="perk">
+            <span class="perk-icon"><img src="img/pin.svg" alt=""></span>
+            <div><strong>Osebni prevzem</strong><span>v naši trgovini v Mariboru</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Priporočamo ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 class="title-upper">Priporočamo</h2>
+          </div>
+          <a href="trgovina.html" class="link-arrow">Vsi izdelki →</a>
+        </div>
+
+        <div class="products">
+          <article class="product">
+            <div class="tile tile--cpu"><span class="badge badge--hot">Uspešnica</span><img src="img/cpu.svg" alt=""></div>
+            <div class="product-body">
+              <span class="product-cat">Procesor</span>
+              <h3 class="product-name">AMD Ryzen 7 9800X3D</h3>
+              <p class="product-desc">8 jeder / 16 niti, do 5,2 GHz, podnožje AM5, 3D V-Cache</p>
+              <span class="stock stock--in">Na zalogi</span>
+              <div class="product-foot">
+                <span class="price">489,90 €</span>
+                <button class="add-btn" data-add data-id="ryzen7-9800x3d" data-name="AMD Ryzen 7 9800X3D" data-price="489.90" data-cat="cpu" aria-label="Dodaj AMD Ryzen 7 9800X3D v košarico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="tile tile--gpu"><span class="badge badge--sale">−15 %</span><img src="img/gpu.svg" alt=""></div>
+            <div class="product-body">
+              <span class="product-cat">Grafična kartica</span>
+              <h3 class="product-name">MSI GeForce RTX 5070 Ventus 2X 12 GB</h3>
+              <p class="product-desc">12 GB GDDR7, DLSS 4, za igranje v 1440p</p>
+              <span class="stock stock--in">Na zalogi</span>
+              <div class="product-foot">
+                <span class="price price--sale"><del>649,90 €</del>552,40 €</span>
+                <button class="add-btn" data-add data-id="msi-rtx5070" data-name="MSI GeForce RTX 5070 Ventus 2X 12 GB" data-price="552.40" data-cat="gpu" aria-label="Dodaj MSI GeForce RTX 5070 v košarico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="tile tile--ram"><img src="img/ram.svg" alt=""></div>
+            <div class="product-body">
+              <span class="product-cat">Pomnilnik</span>
+              <h3 class="product-name">Kingston FURY Beast 32 GB DDR5-6000</h3>
+              <p class="product-desc">2 × 16 GB, CL30, podpora AMD EXPO in Intel XMP</p>
+              <span class="stock stock--in">Na zalogi</span>
+              <div class="product-foot">
+                <span class="price">129,90 €</span>
+                <button class="add-btn" data-add data-id="kingston-fury-32" data-name="Kingston FURY Beast 32 GB DDR5-6000" data-price="129.90" data-cat="ram" aria-label="Dodaj Kingston FURY Beast 32 GB v košarico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="product">
+            <div class="tile tile--ssd"><img src="img/ssd.svg" alt=""></div>
+            <div class="product-body">
+              <span class="product-cat">Disk SSD</span>
+              <h3 class="product-name">Samsung 990 PRO 2 TB</h3>
+              <p class="product-desc">NVMe PCIe 4.0, branje do 7450 MB/s, 5 let garancije</p>
+              <span class="stock stock--in">Na zalogi</span>
+              <div class="product-foot">
+                <span class="price">189,90 €</span>
+                <button class="add-btn" data-add data-id="samsung-990pro-2tb" data-name="Samsung 990 PRO 2 TB" data-price="189.90" data-cat="ssd" aria-label="Dodaj Samsung 990 PRO 2 TB v košarico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Kako poteka servis ===== -->
+    <section class="section process">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Kako poteka servis?</h2>
+            <p>Popravilo lahko naročite in spremljate kar na spletu.</p>
+          </div>
+          <a href="storitve.html" class="link-arrow">Storitve in cenik →</a>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <h3>Oddajte zahtevek</h3>
+            <p>Izberete vrsto naprave, opišete težavo in dobite številko zahtevka.</p>
+          </li>
+          <li>
+            <h3>Prinesite napravo</h3>
+            <p>Napravo prinesete v terminu, ki ste ga izbrali ob naročilu.</p>
+          </li>
+          <li>
+            <h3>Spremljajte popravilo</h3>
+            <p>Stanje preverite na spletu, o spremembah vas obvestimo po e-pošti.</p>
+          </li>
+          <li>
+            <h3>Prevzemite napravo</h3>
+            <p>Napravo prevzamete v trgovini ali pa vam jo pošljemo.</p>
+          </li>
+        </ol>
+
+        <div class="track-band">
+          <div>
+            <h3>Ste napravo že oddali?</h3>
+            <p>Vpišite številko zahtevka in preverite, v kateri fazi je vaše popravilo.</p>
+          </div>
+          <form class="inline-form" action="storitve.html#sledenje" method="get">
+            <label for="home-track" class="visually-hidden">Številka zahtevka</label>
+            <input id="home-track" name="zahtevek" type="text" placeholder="npr. BF-2026-1042" required>
+            <button type="submit" class="btn btn-primary">Preveri stanje</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== O nas ===== -->
+    <section class="section" id="o-nas">
+      <div class="container about">
+        <div class="about-text">
+          <h2>O nas</h2>
+          <p>ByteFix je manjši servis in trgovina z računalniško opremo v Mariboru. Popravljamo namizne računalnike, prenosnike in gaming opremo, prodajamo komponente in sestavljamo računalnike po naročilu.</p>
+          <p>Večina strank nas obišče zaradi pregrevanja, počasnega računalnika ali nadgradnje. Ker vemo, kako nadležno je čakati na pultu, lahko pri nas servis naročite na spletu in sami izberete termin, ko napravo prinesete.</p>
+          <p>Pri nas lahko:</p>
+          <ul>
+            <li>naročite servis in spremljate stanje popravila,</li>
+            <li>kupite komponente za nadgradnjo ali nov računalnik,</li>
+            <li>dobite nasvet, katere komponente izbrati za igre, ki jih igrate.</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <h3>Kje smo</h3>
+          <dl>
+            <dt>Naslov</dt><dd>Tehnološka ulica 12, 2000 Maribor</dd>
+            <dt>Telefon</dt><dd>02 123 45 67</dd>
+            <dt>E-pošta</dt><dd>info@bytefix.si</dd>
+            <dt>Pon–pet</dt><dd>9.00–18.00</dd>
+            <dt>Sobota</dt><dd>9.00–13.00</dd>
+          </dl>
+          <a href="storitve.html#narocilo" class="btn btn-primary">Naroči servis</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Noga ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand"><img src="img/logo.svg" alt=""><strong>ByteFix</strong></div>
+        <p>Servis računalnikov, prenosnikov in gaming opreme ter spletna trgovina s komponentami.</p>
+      </div>
+      <div>
+        <h4>Povezave</h4>
+        <ul>
+          <li><a href="index.html">Domov</a></li>
+          <li><a href="trgovina.html">Trgovina</a></li>
+          <li><a href="storitve.html">Storitve</a></li>
+          <li><a href="storitve.html#sledenje">Sledenje popravilu</a></li>
+          <li><a href="index.html#o-nas">O nas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul class="contact">
+          <li><img src="img/pin.svg" alt="">Tehnološka ulica 12, 2000 Maribor</li>
+          <li><img src="img/phone.svg" alt="">02 123 45 67</li>
+          <li><img src="img/mail.svg" alt="">info@bytefix.si</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Delovni čas</h4>
+        <ul class="hours">
+          <li><span>Pon – pet</span><span>9.00 – 18.00</span></li>
+          <li><span>Sobota</span><span>9.00 – 13.00</span></li>
+          <li><span>Nedelja</span><span>zaprto</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 ByteFix d.o.o. Vse pravice pridržane.</span>
+      <span>Cene vključujejo DDV.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
