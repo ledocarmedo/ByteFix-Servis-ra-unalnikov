@@ -1,0 +1,249 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[slovene]{babel}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue}
+
+\lstset{
+  basicstyle=\ttfamily\small,
+  frame=single,
+  breaklines=true,
+  columns=fullflexible,
+  backgroundcolor=\color{gray!8},
+  literate={č}{{\v{c}}}1 {š}{{\v{s}}}1 {ž}{{\v{z}}}1 {Č}{{\v{C}}}1 {Š}{{\v{S}}}1 {Ž}{{\v{Z}}}1
+}
+
+\graphicspath{{slike/}}
+
+\title{\textbf{ByteFix}\\[0.3em]\large Spletna stran trgovine z računalniškimi komponentami in servisa}
+\author{Jan Biberović \and Svit Podovšovnik \and Val Ledinek}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\tableofcontents
+\newpage
+
+\section{Opis spletne strani}
+
+ByteFix je spletna stran podjetja, ki prodaja računalniške komponente in nudi servis računalnikov ter prenosnikov. Obiskovalec si lahko na strani ogleda aktualne akcije, prebrska ponudbo komponent, izdelke doda v košarico in odda naročilo, naroči servis svoje naprave na izbran termin ter spremlja stanje popravila s številko zahtevka.
+
+Spletna stran je sestavljena iz treh podstrani:
+\begin{itemize}
+  \item \textbf{Domov} (\texttt{index.html}) -- začetna stran z drsnikom akcij, predstavitvijo podjetja in hitrimi povezavami do trgovine in servisa.
+  \item \textbf{Trgovina} (\texttt{trgovina.html}) -- katalog komponent (procesorji, grafične kartice, pomnilnik, diski SSD, napajalniki in matične plošče) s filtri, iskanjem in razvrščanjem.
+  \item \textbf{Storitve} (\texttt{storitve.html}) -- seznam servisnih storitev s cenami, obrazec za naročilo servisa s terminom in sledenje popravilu.
+\end{itemize}
+
+Na vseh straneh so na voljo tudi skupni elementi: glava z navigacijo in iskalnikom, košarica, okno za prijavo in registracijo ter noga s kontaktnimi podatki.
+
+\section{Tehnični del}
+
+\subsection{Struktura projekta}
+
+Repozitorij ima naslednjo strukturo:
+
+\begin{lstlisting}
+/
+|-- .github/
+|   `-- workflows/
+|       `-- deploy.yml
+|-- js/
+|   `-- main.js
+|-- img/
+|   |-- logo.svg
+|   |-- cpu.svg, gpu.svg, ram.svg, ssd.svg, psu.svg, motherboard.svg
+|   `-- build.svg, tool.svg, fan.svg, laptop.svg, truck.svg, ...
+|-- dokumentacija/
+|   |-- dokumentacija.tex
+|   |-- dokumentacija.pdf
+|   `-- slike/
+|-- index.html
+|-- trgovina.html
+|-- storitve.html
+|-- style.css
+|-- Seznam_funkcionalnosti.md
+|-- Web Wireframe1 - Initial.png
+|-- Web Wireframe2 - Initial.png
+|-- Web Wireframe3 - Initial.png
+|-- pregled_obstojecih_resitev.tex
+|-- Pregled_obstojecih_resitev.pdf
+|-- .gitignore
+`-- README.md
+\end{lstlisting}
+
+Namen posameznih map in datotek:
+\begin{description}[style=nextline]
+  \item[\texttt{index.html}, \texttt{trgovina.html}, \texttt{storitve.html}] HTML strani spletnega mesta. Vse uporabljajo isto glavo, navigacijo in nogo.
+  \item[\texttt{style.css}] Skupna datoteka z oblikovanjem (barve, pisave, postavitev glave, navigacije, vsebine in noge ter prilagoditev za mobilne naprave). Nanjo se sklicujejo vse strani.
+  \item[\texttt{js/main.js}] Skupna skripta, ki doda interaktivnost: drsnik akcij, košarico, prijavo in registracijo, filtre trgovine, naročilo servisa in sledenje popravilu.
+  \item[\texttt{img/}] Ikone in logotip v obliki SVG (npr. ikone kategorij komponent in storitev).
+  \item[\texttt{.github/workflows/deploy.yml}] GitHub Action, ki ob spremembi HTML datotek na veji \texttt{main} samodejno objavi stran na GitHub Pages.
+  \item[\texttt{dokumentacija/}] Izvorna datoteka te dokumentacije v \LaTeX u, prevedeni PDF in posnetki zaslona.
+  \item[\texttt{Seznam\_funkcionalnosti.md}, \texttt{Web Wireframe1--3 - Initial.png}] Seznam funkcionalnosti in žični modeli iz prejšnje naloge, po katerih je izdelana stran.
+  \item[\texttt{pregled\_obstojecih\_resitev.tex}, \texttt{Pregled\_obstojecih\_resitev.pdf}] Pregled obstoječih rešitev iz prejšnje naloge.
+  \item[\texttt{.gitignore}] Seznam datotek, ki ne sodijo v repozitorij: pomožne datoteke pri prevajanju \LaTeX a (\texttt{*.aux}, \texttt{*.log}, \texttt{*.toc} \ldots), sistemske datoteke (\texttt{.DS\_Store}, \texttt{Thumbs.db}) in nastavitve urejevalnikov (\texttt{.vscode/}, \texttt{.idea/}).
+  \item[\texttt{README.md}] Kratek opis projekta in povezava do objavljene strani.
+\end{description}
+
+\subsection{Opis strani in njihova povezanost}
+
+\subsubsection*{Domov (\texttt{index.html})}
+Začetna stran vsebuje drsnik z aktualnimi akcijami, ki se samodejno menja vsakih 6 sekund. Med prosojnicami se je mogoče premikati s puščicami, s pikami pod drsnikom, s tipkami levo/desno ali s potegom prsta. Pod drsnikom so predstavljene kategorije izdelkov in storitev s povezavami na trgovino (npr. \texttt{trgovina.html?kat=gpu}) in na stran storitev. Na strani je tudi hitro polje za sledenje popravilu, ki obiskovalca preusmeri na \texttt{storitve.html?zahtevek=\ldots}.
+
+\subsubsection*{Trgovina (\texttt{trgovina.html})}
+Stran prikazuje mrežo izdelkov. Na levi strani je plošča s filtri (kategorija, proizvajalec, cenovni razred, najvišja cena in samo izdelki na zalogi), nad mrežo pa so hitri gumbi kategorij in izbira razvrščanja (privzeto, po ceni naraščajoče ali padajoče, po imenu). Število prikazanih izdelkov se sproti posodablja. Vsak izdelek ima gumb za dodajanje v košarico.
+
+\subsubsection*{Storitve (\texttt{storitve.html})}
+Stran vsebuje seznam servisnih storitev s cenami. Pri vsaki storitvi je povezava \emph{Naroči}, ki v obrazcu vnaprej izbere storitev. Obrazec za naročilo servisa zahteva podatke o napravi, kontaktne podatke, datum in prost termin. Po oddaji se prikaže številka zahtevka (npr. \texttt{BF-2026-1234}). V razdelku za sledenje lahko obiskovalec vpiše številko zahtevka in vidi časovnico popravila.
+
+\subsubsection*{Povezanost strani}
+Vse tri strani imajo enako glavo z logotipom in navigacijo (Domov, Trgovina, Storitve, O nas -- slednja vodi na razdelek \texttt{index.html\#o-nas}), zato se obiskovalec lahko s katerekoli strani premakne na katerokoli drugo. Klik na logotip vrne na začetno stran. Poleg navigacije so strani povezane tudi s parametri v naslovu:
+\begin{itemize}
+  \item \texttt{trgovina.html?kat=\ldots} odpre trgovino z izbrano kategorijo,
+  \item \texttt{trgovina.html?q=\ldots} odpre trgovino z iskalnim nizom,
+  \item \texttt{storitve.html?zahtevek=\ldots} odpre stran storitev in takoj prikaže stanje zahtevka.
+\end{itemize}
+Košarica in prijavljeni uporabnik se shranjujeta v \texttt{localStorage} brskalnika, zato ostaneta enaka na vseh straneh.
+
+\subsection{Uporabljene tehnologije in orodja}
+\begin{itemize}
+  \item \textbf{HTML5} -- struktura strani (semantični elementi \texttt{header}, \texttt{nav}, \texttt{main}, \texttt{footer}, \texttt{dialog}).
+  \item \textbf{CSS3} -- oblikovanje v ločeni datoteki, postavitev s Flexbox in Grid, prilagodljivo oblikovanje za mobilne naprave.
+  \item \textbf{JavaScript} -- interaktivnost brez zunanjih knjižnic, shranjevanje podatkov v \texttt{localStorage}.
+  \item \textbf{SVG} -- ikone in logotip.
+  \item \textbf{Git} in \textbf{Git Bash} -- verzioniranje, delo na ločenih vejah in združevanje v vejo \texttt{main}.
+  \item \textbf{GitHub} -- gostovanje repozitorija, \textbf{GitHub Actions} za samodejno objavo in \textbf{GitHub Pages} za gostovanje spletne strani.
+  \item \textbf{\LaTeX} -- priprava dokumentacije.
+  \item \textbf{Visual Studio Code} -- urejevalnik kode.
+\end{itemize}
+
+\subsection{Objava na GitHub Pages}
+Datoteka \texttt{.github/workflows/deploy.yml} se zažene ob vsakem pushu na vejo \texttt{main}, ki spremeni katero od datotek HTML. Akcija prenese vsebino repozitorija, jo pripravi kot artefakt za GitHub Pages in ga objavi. Povezava do objavljene strani je zapisana v datoteki \texttt{README.md}.
+
+\begin{lstlisting}
+name: Objava na GitHub Pages
+on:
+  push:
+    branches: [main]
+    paths: ['**.html']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deployment
+        uses: actions/deploy-pages@v4
+\end{lstlisting}
+
+\subsection{Prenos projekta in odpiranje na lastnem računalniku}
+\begin{enumerate}
+  \item Namestite Git (na Windows Git Bash).
+  \item V Git Bash se premaknite v mapo, kamor želite shraniti projekt, in klonirajte repozitorij:
+\begin{lstlisting}
+git clone https://github.com/ledocarmedo/ByteFix-Servis-ra-unalnikov.git
+cd ByteFix-Servis-ra-unalnikov
+\end{lstlisting}
+  \item Datoteko \texttt{index.html} odprite v spletnem brskalniku (dvoklik ali \texttt{start index.html} v Git Bash). Strani ne potrebujejo strežnika ali namestitve dodatnih paketov.
+  \item Druga možnost je ogled objavljene različice na povezavi iz datoteke \texttt{README.md}.
+\end{enumerate}
+
+\section{Navodila za uporabo}
+
+\subsection{Premikanje po strani}
+Na vrhu vsake strani je glava z logotipom, navigacijo, iskalnikom, gumbom za prijavo in gumbom košarice, ki prikazuje število izdelkov v košarici. Na manjših zaslonih se navigacija skrije za gumb menija. Klik na ikono lupe odpre iskalno polje; vpisan niz na strani trgovine takoj filtrira izdelke. Na dnu vsake strani je noga s kontaktnimi podatki, delovnim časom in povezavami.
+
+\subsection{Domov}
+Na začetni strani (slika~\ref{fig:domov}) obiskovalec vidi drsnik z akcijami. Prosojnice lahko menja s puščicama ob straneh, s klikom na piko ali s klikom na stransko prosojnico. Ko je miška nad drsnikom, se samodejno menjavanje ustavi. Gumbi na prosojnicah in kartice kategorij vodijo v trgovino z ustrezno izbrano kategorijo, kartice storitev pa na stran storitev.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{domov.png}
+  \caption{Začetna stran z drsnikom akcij}
+  \label{fig:domov}
+\end{figure}
+
+\subsection{Trgovina}
+V trgovini (slika~\ref{fig:trgovina}) obiskovalec izdelke filtrira s potrditvenimi polji in drsnikom najvišje cene, izbere kategorijo s hitrimi gumbi nad mrežo ali izdelke razvrsti po ceni ali imenu. Gumb \emph{Ponastavi} odstrani vse filtre. Če noben izdelek ne ustreza izbiri, se prikaže obvestilo. S klikom na gumb za nakup se izdelek doda v košarico, kar potrdi kratko obvestilo na dnu zaslona.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{trgovina.png}
+  \caption{Stran trgovine s filtri in mrežo izdelkov}
+  \label{fig:trgovina}
+\end{figure}
+
+\subsection{Košarica}
+Klik na ikono košarice odpre stranski predal (slika~\ref{fig:kosarica}). V njem obiskovalec spreminja količine z gumboma $+$ in $-$, odstrani izdelek, izbere način prevzema (dostava ali osebni prevzem) in način plačila. Dostava stane 4,90~\texteuro, pri naročilu nad 100~\texteuro{} ali osebnem prevzemu je brezplačna. Z gumbom \emph{Oddaj naročilo} se naročilo zaključi in prikaže se številka naročila. Predal se zapre s križcem, klikom ob predal ali tipko Esc.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{kosarica.png}
+  \caption{Odprta košarica z izbiro prevzema in plačila}
+  \label{fig:kosarica}
+\end{figure}
+
+\subsection{Prijava in registracija}
+Gumb \emph{Prijava} v glavi odpre okno (slika~\ref{fig:prijava}) z zavihkoma \emph{Prijava} in \emph{Registracija}. Po prijavi se namesto napisa \emph{Prijava} v glavi prikaže ime uporabnika. Ponoven klik nanj ponudi odjavo.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.6\textwidth]{prijava.png}
+  \caption{Okno za prijavo in registracijo}
+  \label{fig:prijava}
+\end{figure}
+
+\subsection{Storitve}
+Na strani storitev (slika~\ref{fig:storitve}) obiskovalec izbere storitev in s klikom na \emph{Naroči} odpre obrazec, v katerem je storitev že izbrana. Vpiše podatke o napravi in kontaktne podatke ter izbere datum. Ob izbiri datuma se prikažejo termini; zasedeni termini niso izbirni, ob nedeljah je servis zaprt, ob sobotah pa so na voljo samo dopoldanski termini. Po oddaji se prikaže potrditev s številko zahtevka (slika~\ref{fig:potrditev}).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{storitve.png}
+  \caption{Stran storitev z obrazcem za naročilo servisa}
+  \label{fig:storitve}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{potrditev.png}
+  \caption{Potrditev oddanega zahtevka s številko zahtevka}
+  \label{fig:potrditev}
+\end{figure}
+
+\subsection{Sledenje popravilu}
+V razdelku za sledenje (slika~\ref{fig:sledenje}) obiskovalec vpiše številko zahtevka in klikne gumb za iskanje. Prikaže se časovnica s koraki \emph{Sprejeto}, \emph{Diagnostika}, \emph{Čaka na del}, \emph{Popravljeno} in \emph{Pripravljeno za prevzem}, opomba serviserja in cena popravila. Za preizkus sta na voljo primera \texttt{BF-2026-1042} in \texttt{BF-2026-0987}. Če zahtevek ne obstaja, se izpiše obvestilo o napaki.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.9\textwidth]{sledenje.png}
+  \caption{Sledenje popravilu s časovnico stanja}
+  \label{fig:sledenje}
+\end{figure}
+
+\end{document}
