@@ -1,0 +1,45 @@
+# Nastavitve Claude Code
+.claude/
+
+# Pomožne datoteke pri prevajanju LaTeX dokumenta
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.synctex(busy)
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.dvi
+_minted*/
+
+# Sistemske datoteke
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Nastavitve urejevalnikov
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Začasne datoteke
+*.tmp
+*.bak
+node_modules/
+

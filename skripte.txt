@@ -1,0 +1,40 @@
+Prompt claudu:
+Ustvari 3 strani glede na podane prototipe za podjetje ByteFix ki se ukvarja z servisom in prodajo rac. opreme
+ni treba da upostevas vse funkcionalnosti ki so napisana tam naredi samo tiste ki so smiselne za te strani
+
+prilagam se navodila naloge drzi se samo tistih ki se nanasajo na spletno stran:
+
+Naloga je skupinska.
+V tej nalogi boste na podlagi žičnih modelov in seznama funkcionalnosti iz prejšnje naloge izdelali spletno stran za izbrano podjetje oz. organizacijo in jo objavili na GitHub Pages. Delate v obstoječem GitHub repozitoriju vaše skupine.
+1. Delo z Gitom
+
+   Vse delo poteka izključno prek Git CLI (Git Bash oz. Terminal). Nalaganje ali urejanje datotek prek spletnega vmesnika GitHub ni dovoljeno.
+Vsak član si repozitorij klonira na svoj računalnik in dela na svoji veji.
+Vsak član mora imeti v zgodovini repozitorija vsaj 3 svoje commite. Iz sporočila commita naj bo razvidno, kaj je bilo spremenjeno.
+Spremembe s svojih vej združite v vejo main. Morebitne konflikte razrešite.
+V korenu repozitorija pripravite datoteko .gitignore, ki iz repozitorija izključi datoteke, ki vanj ne sodijo (npr. pomožne datoteke, ki nastanejo pri prevajanju LaTeX dokumenta, sistemske datoteke in nastavitve urejevalnika).
+Spletna stran
+   Izdelajte vsaj 3 HTML strani, ki so med seboj povezane z navigacijo. Začetna stran naj bo index.html.
+Strani naj sledijo vašim žičnim modelom in naj vsebujejo vsebino, prilagojeno vašemu projektu (brez vzorčnega besedila, kot je Lorem ipsum).
+Oblikovanje pripravite v ločeni CSS datoteki, ki jo uporabljajo vse strani. Zadostuje osnovno oblikovanje (barve, pisave, postavitev glave, navigacije, vsebine in noge).
+Objava na GitHub Pages
+Spletno stran objavite na GitHub Pages.
+Pripravite GitHub Action (mapa .github/workflows), ki ob vsaki spremembi HTML datotek na veji main stran samodejno zgradi in objavi na GitHub Pages.
+Preverite, da se sprememba po pushu res pojavi na objavljeni strani.
+Povezavo do objavljene strani dodajte v README.md.
+Dokumentacija
+   Pripravite dokumentacijo v LaTeXu, ki vsebuje:
+naslov in imena vseh članov skupine,
+kratek opis spletne strani in njenih podstrani,
+tehnični del:
+strukturo projekta (mape in datoteke v repozitoriju ter njihov namen),
+opis posameznih strani in kako so med seboj povezane,
+uporabljene tehnologije in orodja,
+ postopek, kako lahko nekdo projekt prenese in stran odpre na svojem računalniku,
+navodila za uporabo:
+opis uporabe spletne strani z vidika obiskovalca (kako se premika po strani in kaj lahko na posamezni strani naredi),
+ posnetke zaslona vseh strani (slike s podnapisi, na katere se v besedilu sklicujete)
+dokumentacijo objavite na GitHub repozitorij
+
+
+PODAL SEM ŠE SLIKE PROTOTIPOV KI SMO JIH MORALI USTVARITI V PREJŠNI NALOGI

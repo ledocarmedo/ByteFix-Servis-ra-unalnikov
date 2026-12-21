@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Storitve in servis – ByteFix</title>
+  <meta name="description" content="Servis računalnikov, prenosnikov in gaming opreme: diagnostika, čiščenje, menjava diska, namestitev sistema, popravila prenosnikov in sestava računalnikov po meri.">
+  <link rel="icon" href="img/logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== Glava ===== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="ByteFix – domov">
+        <span class="brand-badge"><img src="img/logo.svg" alt="Logotip ByteFix"></span>
+        <span class="brand-text"><strong>Byte<span>Fix</span></strong><small>servis &amp; trgovina</small></span>
+      </a>
+
+      <button class="icon-btn nav-toggle" aria-label="Odpri meni" aria-expanded="false" aria-controls="main-nav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <nav class="main-nav" id="main-nav" aria-label="Glavna navigacija">
+        <form class="search" action="trgovina.html" method="get" role="search">
+          <button type="button" class="icon-btn search-toggle" aria-label="Iskanje">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <input type="search" name="q" placeholder="Išči komponente …" aria-label="Iskanje po trgovini">
+        </form>
+        <ul>
+          <li><a href="index.html">Domov</a></li>
+          <li><a href="trgovina.html">Trgovina</a></li>
+          <li><a href="storitve.html" class="active" aria-current="page">Storitve</a></li>
+          <li><a href="index.html#o-nas">O nas</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn cart-btn" aria-label="Odpri košarico" data-open-cart>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6.2"/><circle cx="10" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg>
+          <span class="cart-count" data-count="0">0</span>
+        </button>
+        <button class="login-btn" data-open-login>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+          <span>Prijava</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <ol class="breadcrumb">
+          <li><a href="index.html">Domov</a></li>
+          <li>Storitve</li>
+        </ol>
+        <h1>Servis in storitve</h1>
+        <p>Popravljamo namizne računalnike, prenosnike in gaming opremo. Ceno izveste vnaprej, servis naročite na spletu, potek popravila pa spremljate s številko zahtevka.</p>
+      </div>
+    </section>
+
+    <!-- ===== Seznam storitev ===== -->
+    <section class="section">
+      <div class="container">
+        <div class="services">
+
+          <article class="service">
+            <div class="tile tile--cpu"><img src="img/diagnostic.svg" alt=""></div>
+            <div class="service-body">
+              <h3>Diagnostika okvare</h3>
+              <p>Natančno ugotovimo, kaj je narobe s strojno ali programsko opremo, in pripravimo predračun popravila.</p>
+              <div class="service-meta">
+                <span class="service-price">25 €</span>
+                <span class="service-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 dan</span>
+                <a href="#narocilo" class="link-arrow" data-service="diagnostika">Naroči →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service">
+            <div class="tile tile--ram"><img src="img/fan.svg" alt=""></div>
+            <div class="service-body">
+              <h3>Čiščenje in termalna pasta</h3>
+              <p>Odstranimo prah, zamenjamo termalno pasto in preverimo ventilatorje, da se računalnik ne pregreva.</p>
+              <div class="service-meta">
+                <span class="service-price"><small>od</small>35 €</span>
+                <span class="service-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 dan</span>
+                <a href="#narocilo" class="link-arrow" data-service="ciscenje">Naroči →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service">
+            <div class="tile tile--ssd"><img src="img/ssd.svg" alt=""></div>
+            <div class="service-body">
+              <h3>Menjava ali nadgradnja diska</h3>
+              <p>Vgradimo hitrejši disk SSD ter na njega prenesemo operacijski sistem, programe in vse vaše podatke.</p>
+              <div class="service-meta">
+                <span class="service-price"><small>od</small>40 €</span>
+                <span class="service-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1–2 dni</span>
+                <a href="#narocilo" class="link-arrow" data-service="disk">Naroči →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service">
+            <div class="tile tile--mb"><img src="img/os.svg" alt=""></div>
+            <div class="service-body">
+              <h3>Namestitev sistema</h3>
+              <p>Namestimo Windows ali Linux z vsemi gonilniki in osnovnimi programi, da je računalnik takoj pripravljen za delo.</p>
+              <div class="service-meta">
+                <span class="service-price">30 €</span>
+                <span class="service-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>1 dan</span>
+                <a href="#narocilo" class="link-arrow" data-service="sistem">Naroči →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service">
+            <div class="tile tile--pink"><img src="img/laptop.svg" alt=""></div>
+            <div class="service-body">
+              <h3>Popravilo prenosnika</h3>
+              <p>Menjava počenega zaslona, tipkovnice, baterije ali polnilnega priključka z originalnimi ali enakovrednimi deli.</p>
+              <div class="service-meta">
+                <span class="service-price"><small>od</small>50 €</span>
+                <span class="service-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2–5 dni</span>
+                <a href="#narocilo" class="link-arrow" data-service="prenosnik">Naroči →</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="service">
+            <div class="tile tile--gpu"><img src="img/build.svg" alt=""></div>
+            <div class="service-body">
+              <h3>Sestava gaming PC</h3>
+              <p>Glede na vaš proračun in igre predlagamo združljive komponente, računalnik sestavimo in ga obremenitveno testiramo.</p>
+              <div class="service-meta">
+                <span class="service-price">60 €</span>
+                <span class="service-time"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>2 dni</span>
+                <a href="#narocilo" class="link-arrow" data-service="sestava">Naroči →</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Cenik ===== -->
+    <section class="section process" id="cenik">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Okvirni cenik storitev</h2>
+            <p>Cene veljajo za delo serviserja. Rezervne dele zaračunamo posebej, o njihovi ceni pa vas obvestimo pred popravilom.</p>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <table class="price-table">
+            <thead>
+              <tr><th scope="col">Storitev</th><th scope="col">Okvirni čas</th><th scope="col">Cena</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Diagnostika okvare<small>ob popravilu se znesek odšteje</small></td><td class="muted">1 dan</td><td>25,00 €</td></tr>
+              <tr><td>Čiščenje namiznega računalnika</td><td class="muted">1 dan</td><td>35,00 €</td></tr>
+              <tr><td>Čiščenje prenosnika in menjava termalne paste</td><td class="muted">1 dan</td><td>45,00 €</td></tr>
+              <tr><td>Vgradnja diska SSD<small>brez cene diska</small></td><td class="muted">1 dan</td><td>40,00 €</td></tr>
+              <tr><td>Prenos podatkov na nov disk</td><td class="muted">1 dan</td><td>20,00 €</td></tr>
+              <tr><td>Namestitev Windows 11 z gonilniki</td><td class="muted">1 dan</td><td>30,00 €</td></tr>
+              <tr><td>Odstranjevanje virusov in zlonamerne programske opreme</td><td class="muted">1–2 dni</td><td>35,00 €</td></tr>
+              <tr><td>Menjava zaslona prenosnika<small>brez cene zaslona</small></td><td class="muted">2–5 dni</td><td>od 50,00 €</td></tr>
+              <tr><td>Menjava tipkovnice prenosnika<small>brez cene tipkovnice</small></td><td class="muted">2–5 dni</td><td>od 40,00 €</td></tr>
+              <tr><td>Reševanje podatkov z okvarjenega diska</td><td class="muted">3–7 dni</td><td>od 80,00 €</td></tr>
+              <tr><td>Sestava računalnika po meri<small>brezplačno ob nakupu vseh komponent pri nas</small></td><td class="muted">2 dni</td><td>60,00 €</td></tr>
+              <tr><td>Ekspresni servis<small>popravilo v 24 urah, doplačilo k ceni storitve</small></td><td class="muted">24 ur</td><td>+ 20,00 €</td></tr>
+            </tbody>
+          </table>
+          <p class="table-note">Vse cene vključujejo DDV. Na opravljena dela dajemo 12 mesecev garancije.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Naročilo servisa in sledenje ===== -->
+    <section class="section">
+      <div class="container order-layout">
+
+        <div class="card" id="narocilo">
+          <div id="booking-box">
+            <h2>Naroči servis</h2>
+            <p>Izpolnite obrazec in izberite prost termin, ko boste napravo prinesli k nam. Po oddaji prejmete številko zahtevka.</p>
+
+            <form id="booking-form" class="form-grid">
+              <div class="field">
+                <label for="b-ime">Ime in priimek</label>
+                <input type="text" id="b-ime" name="ime" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="b-email">E-pošta</label>
+                <input type="email" id="b-email" name="email" autocomplete="email" required>
+              </div>
+              <div class="field">
+                <label for="b-tel">Telefon</label>
+                <input type="tel" id="b-tel" name="telefon" autocomplete="tel" placeholder="npr. 041 123 456">
+              </div>
+              <div class="field">
+                <label for="b-naprava">Vrsta naprave</label>
+                <select id="b-naprava" name="naprava" required>
+                  <option value="">Izberite …</option>
+                  <option>Namizni računalnik</option>
+                  <option>Prenosnik</option>
+                  <option>Gaming oprema (konzola, periferija)</option>
+                  <option>Komponenta (grafična kartica, disk …)</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="b-storitev">Storitev</label>
+                <select id="b-storitev" name="storitev" required>
+                  <option value="">Izberite storitev …</option>
+                  <option value="diagnostika">Diagnostika okvare</option>
+                  <option value="ciscenje">Čiščenje in termalna pasta</option>
+                  <option value="disk">Menjava ali nadgradnja diska</option>
+                  <option value="sistem">Namestitev sistema</option>
+                  <option value="prenosnik">Popravilo prenosnika</option>
+                  <option value="sestava">Sestava gaming PC</option>
+                  <option value="odkup">Ocena za odkup stare opreme</option>
+                  <option value="drugo">Drugo / ne vem</option>
+                </select>
+              </div>
+              <div class="field full">
+                <label for="b-opis">Opis težave</label>
+                <textarea id="b-opis" name="opis" required placeholder="Npr. prenosnik se med igranjem pregreva in ugasne, ventilator je zelo glasen …"></textarea>
+              </div>
+              <div class="field">
+                <label for="b-datum">Datum oddaje naprave</label>
+                <input type="date" id="b-datum" name="datum" required>
+                <p class="hint">Pon–pet 9.00–18.00, sob 9.00–13.00</p>
+              </div>
+              <div class="field">
+                <span id="slots-label" class="field-label">Prosti termini</span>
+                <div class="slots" id="slots" role="radiogroup" aria-labelledby="slots-label">
+                  <p class="hint">Najprej izberite datum.</p>
+                </div>
+              </div>
+              <div class="full form-actions">
+                <p class="hint">Potrditev naročila in obvestila o stanju popravila prejmete po e-pošti.</p>
+                <button type="submit" class="btn btn-primary">Oddaj zahtevek</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="booking-success" class="success" hidden>
+            <div class="success-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></div>
+            <h2>Zahtevek je oddan!</h2>
+            <p>Vaša številka zahtevka je:</p>
+            <div class="ticket" id="ticket-id">BF-2026-0000</div>
+            <p id="success-text"></p>
+            <div class="slide-actions">
+              <button type="button" class="btn btn-primary" id="track-new">Spremljaj stanje</button>
+              <button type="button" class="btn btn-outline" id="booking-again">Nov zahtevek</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="tracker" id="sledenje">
+          <h2>Kje je moja naprava?</h2>
+          <p>Vpišite številko zahtevka, ki ste jo prejeli ob oddaji naročila.</p>
+          <form class="inline-form" id="track-form">
+            <label for="track-input" class="visually-hidden">Številka zahtevka</label>
+            <input id="track-input" name="zahtevek" type="text" placeholder="BF-2026-…" required>
+            <button type="submit" class="btn btn-primary">Preveri</button>
+          </form>
+          <p class="hint">Za preizkus vpišite <button type="button" data-demo="BF-2026-1042">BF-2026-1042</button> ali <button type="button" data-demo="BF-2026-0987">BF-2026-0987</button>.</p>
+          <div class="track-result" id="track-result" aria-live="polite" hidden></div>
+        </aside>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== Noga ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand"><img src="img/logo.svg" alt=""><strong>ByteFix</strong></div>
+        <p>Servis računalnikov, prenosnikov in gaming opreme ter spletna trgovina s komponentami.</p>
+      </div>
+      <div>
+        <h4>Povezave</h4>
+        <ul>
+          <li><a href="index.html">Domov</a></li>
+          <li><a href="trgovina.html">Trgovina</a></li>
+          <li><a href="storitve.html">Storitve</a></li>
+          <li><a href="storitve.html#sledenje">Sledenje popravilu</a></li>
+          <li><a href="index.html#o-nas">O nas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Kontakt</h4>
+        <ul class="contact">
+          <li><img src="img/pin.svg" alt="">Tehnološka ulica 12, 2000 Maribor</li>
+          <li><img src="img/phone.svg" alt="">02 123 45 67</li>
+          <li><img src="img/mail.svg" alt="">info@bytefix.si</li>
+        </ul>
+      </div>
+      <div>
+        <h4>Delovni čas</h4>
+        <ul class="hours">
+          <li><span>Pon – pet</span><span>9.00 – 18.00</span></li>
+          <li><span>Sobota</span><span>9.00 – 13.00</span></li>
+          <li><span>Nedelja</span><span>zaprto</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 ByteFix d.o.o. Vse pravice pridržane.</span>
+      <span>Cene vključujejo DDV.</span>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
